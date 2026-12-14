@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Hasley</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;width:100%;height:100vh;overflow:hidden;
+ background:radial-gradient(circle,#351027,#080510 80%);
+ display:flex;align-items:center;justify-content:center;
+ font-family:Arial,sans-serif;
+}
+.contenido{width:100%;text-align:center;z-index:2}
+svg{width:100%;max-width:460px;overflow:visible}
+.rosa{
+ font-size:19px;
+ filter:drop-shadow(0 0 4px #ff287b)
+ drop-shadow(0 0 9px #ff8acb);
+}
+.nombre{
+ fill:white;font-size:34px;font-weight:bold;
+ letter-spacing:3px;
+ filter:drop-shadow(0 0 12px #ff39a5);
+}
+.sub{
+ fill:#ffc2e3;font-size:17px;
+}
+.destello{
+ fill:white;
+ filter:drop-shadow(0 0 7px white);
+ animation:brillar .8s infinite alternate;
+}
+@keyframes brillar{
+ to{opacity:.25}
+}
+.luz{
+ position:absolute;bottom:-30px;
+ color:#ff9bd5;pointer-events:none;
+ text-shadow:0 0 8px white,0 0 18px #ff39a8;
+ animation:subir linear forwards;
+}
+@keyframes subir{
+ to{transform:translateY(-110vh)
+ translateX(var(--mov)) scale(.2);opacity:0}
+}
+</style>
+</head>
+<body>
+<div class="contenido">
+<svg viewBox="0 0 400 350">
+<defs>
+<path id="corazon"
+d="M200 315
+C155 275 25 180 25 100
+C25 10 145 -5 200 85
+C255 -5 375 10 375 100
+C375 180 245 275 200 315Z"/>
+</defs>
+
+<g id="cadena"></g>
+
+<text x="200" y="165" text-anchor="middle"
+class="nombre">HASLEY</text>
+<text x="200" y="195" text-anchor="middle"
+class="sub">TE AMO ❤️</text>
+
+<text x="75" y="120" class="destello">✦</text>
+<text x="320" y="120" class="destello">✧</text>
+<text x="200" y="45" class="destello">✧</text>
+</svg>
+</div>
+
+<script>
+const ruta=document.getElementById("corazon");
+const cadena=document.getElementById("cadena");
+const longitud=ruta.getTotalLength();
+const cantidad=105;
+
+for(let i=0;i<cantidad;i++){
+ const distancia=i*longitud/cantidad;
+ const punto=ruta.getPointAtLength(distancia);
+ const siguiente=ruta.getPointAtLength(
+ Math.min(distancia+1,longitud)
+ );
+ const angulo=Math.atan2(
+ siguiente.y-punto.y,
+ siguiente.x-punto.x
+ )*180/Math.PI;
+
+ const rosa=document.createElementNS(
+ "http://www.w3.org/2000/svg","text"
+ );
+ rosa.textContent="🌹";
+ rosa.setAttribute("x",punto.x);
+ rosa.setAttribute("y",punto.y);
+ rosa.setAttribute("text-anchor","middle");
+ rosa.setAttribute("dominant-baseline","middle");
+ rosa.setAttribute("class","rosa");
+ rosa.setAttribute("transform",
+ `rotate(${angulo},${punto.x},${punto.y})`);
+ cadena.appendChild(rosa);
+}
+
+function crearLuz(){
+ const p=document.createElement("div");
+ p.className="luz";
+ p.textContent=Math.random()>.5?"✦":"✨";
+ p.style.left=Math.random()*100+"vw";
+ p.style.fontSize=(12+Math.random()*20)+"px";
+ p.style.setProperty("--mov",(Math.random()*80-40)+"px");
+ p.style.animationDuration=(3+Math.random()*4)+"s";
+ document.body.appendChild(p);
+ setTimeout(()=>p.remove(),7500);
+}
+setInterval(crearLuz,120);
+</script>
+</body>
+</html>
+
